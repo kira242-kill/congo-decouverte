@@ -55,6 +55,16 @@ COPY --from=frontend /var/www/html/public/build ./public/build
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # Préparer les permissions
+
+# Créer les dossiers nécessaires au fonctionnement de Laravel
+RUN mkdir -p storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/framework/testing \
+    storage/logs \
+    bootstrap/cache
+
+# Préparer les permissions
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
