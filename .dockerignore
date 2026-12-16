@@ -1,0 +1,12 @@
+.env
+.git
+.github
+.gitignore
+vendor
+node_modules
+modelproject
+database/*.sqlite
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
